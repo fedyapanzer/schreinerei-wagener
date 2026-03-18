@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <title>Produkte – Schreinerei Meier</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <style>
+    :root {
+      --holz: #8b5a2b;
+      --holz-dunkel: #5c3a1a;
+      --hell: #f5f3ef;
+      --text: #333;
+      --weiß: #fff;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: var(--hell);
+      color: var(--text);
+    }
+
+    header {
+      background: var(--holz);
+      color: var(--weiß);
+      padding: 40px;
+      text-align: center;
+    }
+
+    nav {
+      background: var(--holz);
+      padding: 12px 0;
+      text-align: center;
+      position: sticky;
+      top: 0;
+    }
+
+    nav a {
+      color: var(--weiß);
+      margin: 0 20px;
+      text-decoration: none;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    section {
+      background: var(--weiß);
+      padding: 30px;
+      margin-bottom: 40px;
+      border-radius: 8px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+      transition: box-shadow 0.4s ease;
+      scroll-margin-top: 120px;
+    }
+
+    .highlight {
+      box-shadow: 0 0 25px rgba(139, 90, 43, 0.8);
+    }
+
+    .produkt-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      margin-top: 30px;
+    }
+
+    .produkt {
+      background: var(--weiß);
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    .produkt img {
+      width: 100%;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    a.zurueck {
+      display: inline-block;
+      margin-top: 30px;
+      text-decoration: none;
+      background: var(--holz);
+      color: var(--weiß);
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>Unsere Produkte</h1>
+  <p>Hochwertige Handwerkskunst aus nachhaltigem Holz</p>
+</header>
+
+<nav>
+  <a data-target="tische">Tische</a>
+  <a data-target="tueren">Türen</a>
+  <a data-target="garten">Garten</a>
+</nav>
+
+<div class="container">
+
+  <section id="tische">
+    <h2>Massivholztische</h2>
+    <div class="produkt-grid">
+      <div class="produkt">
+        <img src="https://www.wohnen.de/media/f4/98/29/1650079575/baumkante-esszimmertisch-aus-eiche-mit-metall-u-fuessen-in-schwarz-sylvester-i_01.JPG">
+        <h3>Esstisch Eiche</h3>
+      </div>
+      <div class="produkt">
+        <img src="https://www.tischonkel.de/aktuelles/wp-content/uploads/2024/02/Aussergewoehnlicher-Wohnzimmertisch-der-Extraklasse.jpg">
+        <h3>Wohnzimmertisch</h3>
+      </div>
+    </div>
+  </section>
+
+  <section id="tueren">
+    <h2>Haustüren</h2>
+    <div class="produkt-grid">
+      <div class="produkt">
+        <img src="https://www.herzinger-design.de/media/yootheme/cache/c4/c4d17e9a.jpg">
+        <h3>Massivholz Tür</h3>
+      </div>
+    </div>
+  </section>
+
+  <section id="garten">
+    <h2>Gartenmöbel</h2>
+    <div class="produkt-grid">
+      <div class="produkt">
+        <img src="https://www.allnatura.de/out/pictures/master/product/-/-1/-1249/base_-1249_base_big/allnatura-gartenbank-celano-gartenbank-mit-platz-fuer-2-3-personen.jpg">
+        <h3>Gartenbank</h3>
+      </div>
+    </div>
+  </section>
+
+  <a href="Meier v4 TEST.html" class="zurueck">Zurück zur Startseite</a>
+
+</div>
+
+<script>
+  document.querySelectorAll("nav a").forEach(link => {
+    link.addEventListener("click", () => {
+      const id = link.getAttribute("data-target");
+      const section = document.getElementById(id);
+
+      section.scrollIntoView({ behavior: "smooth" });
+
+      section.classList.add("highlight");
+      setTimeout(() => section.classList.remove("highlight"), 1500);
+    });
+  });
+</script>
+
+</body>
+</html>
+

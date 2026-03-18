@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <title>Schreinerei Meier – Handwerk seit Generationen</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <style>
+    :root {
+      --holz: #8b5a2b;
+      --holz-dunkel: #5c3a1a;
+      --hell: #f5f3ef;
+      --text: #333;
+      --weiß: #fff;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: var(--hell);
+      color: var(--text);
+    }
+
+    /* HEADER */
+    header {
+      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+        url('https://www.schreinerei-hartmann-walldorf.de/sites/default/files/HARTMANN/Header/Schreinerei-Header03.jpg')
+        center/cover no-repeat;
+      padding: 120px 20px;
+      text-align: center;
+      color: var(--weiß);
+      text-shadow: 0 2px 6px rgba(0,0,0,0.6);
+    }
+
+    header h1 {
+      font-size: 3.5rem;
+      margin: 0;
+    }
+
+    header p {
+      font-size: 1.4rem;
+      margin-top: 15px;
+    }
+
+    /* NAVIGATION */
+    nav {
+      background: var(--holz);
+      padding: 12px 0;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    nav a {
+      color: var(--weiß);
+      margin: 0 20px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 1.1rem;
+      transition: 0.2s;
+      cursor: pointer;
+    }
+
+    nav a:hover {
+      color: #ffe7c2;
+    }
+
+    /* CONTENT */
+    .container {
+      max-width: 1000px;
+      margin: 50px auto;
+      padding: 0 20px;
+    }
+
+    section {
+      background: var(--weiß);
+      padding: 35px;
+      margin-bottom: 40px;
+      border-radius: 8px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+      transition: box-shadow 0.4s ease;
+
+      /* Scroll-Offset, damit Footer nicht sichtbar wird */
+      scroll-margin-top: 120px;
+    }
+
+    h2 {
+      margin-top: 0;
+      color: var(--holz-dunkel);
+      font-size: 2rem;
+    }
+
+    ul {
+      padding-left: 20px;
+      line-height: 1.8;
+    }
+
+    /* Highlight Effekt */
+    .highlight {
+      box-shadow: 0 0 25px rgba(139, 90, 43, 0.8);
+    }
+
+    /* Button zur Produktseite */
+    .produkt-button {
+      display: inline-block;
+      background: var(--holz);
+      color: var(--weiß);
+      padding: 12px 22px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: bold;
+      margin-top: 15px;
+      transition: 0.3s;
+    }
+
+    .produkt-button:hover {
+      background: var(--holz-dunkel);
+      transform: translateY(-2px);
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--holz-dunkel);
+      color: var(--weiß);
+      text-align: center;
+      padding: 25px;
+      margin-top: 60px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>Schreinerei Meier</h1>
+  <p>Ihre Werkstatt für gutes Wohnen – seit 15 Generationen</p>
+</header>
+
+<nav>
+  <a data-target="willkommen">Willkommen</a>
+  <a data-target="leistungen">Leistungen</a>
+  <a data-target="produkte">Produkte</a>
+  <a data-target="geschichte">Geschichte</a>
+</nav>
+
+<div class="container">
+
+  <section id="willkommen">
+    <h2>Willkommen</h2>
+    <p>
+      Willkommen bei der Schreinerei Meier im Internet! Wir sind seit vielen Jahren darauf spezialisiert,
+      alle Kundenwünsche zu erfüllen. In unserer Werkstatt produzieren wir selbst – mit Holz aus regionaler,
+      nachhaltiger Forstwirtschaft.
+    </p>
+  </section>
+
+  <section id="leistungen">
+    <h2>Unsere Leistungen</h2>
+    <ul>
+      <li>Möbel nach Ihren Wünschen</li>
+      <li>Haustüren</li>
+      <li>Gartenzäune</li>
+      <li>Reparaturen</li>
+    </ul>
+  </section>
+
+  <section id="produkte">
+    <h2>Unsere Produkte</h2>
+    <p>
+      In unserer Werkstatt entstehen hochwertige Möbelstücke, Türen und Gartenprodukte aus nachhaltigem Holz.
+      Eine vollständige Übersicht finden Sie auf unserer Produktseite.
+    </p>
+
+    <a href="produkte.html" class="produkt-button">Zu unseren Produkten</a>
+  </section>
+
+  <section id="geschichte">
+    <h2>Unsere Geschichte</h2>
+    <p>
+      Die Anfänge unserer Firma reichen bis ins Mittelalter zurück, als Horst Holzmann begann,
+      seine bisher für den Eigenbedarf hergestellten Möbel auch auf dem Markt der nächsten Stadt zu verkaufen.
+    </p>
+    <p>
+      Sein Sohn führte diese Tradition fort und nach ihm noch viele weitere Kinder und Kindeskinder.
+      Heute führt Harry Meier den Betrieb in der 15. Generation und arbeitet bereits seinen Enkel als Schreiner ein.
+    </p>
+  </section>
+
+</div>
+
+<footer>
+  © Schreinerei Meier – Handwerk mit Herz und Tradition
+</footer>
+
+<script>
+  document.querySelectorAll("nav a").forEach(link => {
+    link.addEventListener("click", () => {
+      const id = link.getAttribute("data-target");
+      const section = document.getElementById(id);
+
+      section.scrollIntoView({ behavior: "smooth" });
+
+      section.classList.add("highlight");
+      setTimeout(() => section.classList.remove("highlight"), 1500);
+    });
+  });
+</script>
+
+</body>
+</html>
